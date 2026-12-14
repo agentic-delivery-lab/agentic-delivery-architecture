@@ -6,6 +6,13 @@ All notable changes to this repository are documented here.
 
 ### Changed
 
+- Recorded the read-only agent reviews and exact-head test results for Control
+  Plane PRs #109/#110. Their offline changes have no blocking correctness
+  finding in the reviewed scope, but human review remains open and live Project
+  integration is not demonstrated. See
+  architecture/references/system-evidence.yml#control-plane-pr109-pr110-read-only-review-20261012-1408.
+  The Architecture draft release advances to 0.1.0-draft.62.
+
 - Pointed the canonical Project-planning inventory at the complete 13:25–13:31
   UTC work-management recheck and recorded the read-only review of Architecture
   PR #16. Corrected 17 stored references to the full PR #16 commit ID. The

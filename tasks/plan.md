@@ -1084,3 +1084,24 @@ The exact PR #16 object ID was verified as
 `c11164c1cb387ca3b36706c6da3a1a1d6bdd5a5f`; 17 earlier 39-character
 references were corrected in this evidence, matrix, and task plan. No review,
 approval, Project, or live setting was submitted or changed.
+
+### 14:08 UTC Control Plane PR #109/#110 read-only code review
+
+Read-only review confirmed PR #109 is OPEN/non-draft/CLEAN at
+`1180b1559a1e694b12fa95df1f548accb4697344` and PR #110 is
+OPEN/non-draft/CLEAN at `088a6b02391367f401b687e1873754e38c2a71fc`, both on
+Control Plane `main` `9a2e1f3549428bc042d5c59d09beb300ca2d1362`. Their exact-head
+hosted validation, quality, recovery-SQL, three-platform portability, body,
+and Harness review checks pass; `classify_updater` is skipped by workflow
+policy. Focused local tests passed 27/27 with no skips for #109, using the
+exact pinned Architecture evaluation schema, and 20/20 with no skips for
+#110. The read-only code review found no blocking correctness defect within
+the offline fixture and selector scopes. #109's missing-Project-scope case
+validates the normalizer failure and authorized Issue-first recovery as
+separate operations; no composed Project reader or live Project API is
+exercised. #110 does not authenticate topology approval or enable runtime
+reads. All automated review threads are resolved, but neither PR has an
+independent human review decision. Evidence:
+`architecture/references/system-evidence.yml#control-plane-pr109-pr110-read-only-review-20261012-1408`.
+No PR review, approval, Project, Issue, permission, release, or runtime state
+was submitted or changed.

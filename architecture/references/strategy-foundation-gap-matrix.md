@@ -1,6 +1,6 @@
 # Strategy foundation and operational gap matrix
 
-**Updated:** 2026-10-12 13:53 UTC after the complete 13:25–13:31 Project, Issue-field/value, PR, release, and human-gate inventory; the 13:41 release-chain candidate recheck; and the read-only review of PR #16. See system-evidence.yml#portfolio-current-work-management-pr-refresh-20261012-1331 and system-evidence.yml#architecture-pr16-review-and-strategy-inventory-refresh-20261012-1353. PR #104's resolved lowercase CHANGELOG.md conflict is recorded at system-evidence.yml#control-plane-pr104-conflict-recheck-20261012-1234. No live settings changed. Unknown means evidence was unavailable; it does not mean absent.
+**Updated:** 2026-10-12 14:08 UTC after the 13:25–13:31 complete Project and Issue-field inventory, the 13:41 release-chain candidate recheck, read-only PR #16 review, and read-only code reviews of Control Plane PRs #109/#110. See system-evidence.yml#portfolio-current-work-management-pr-refresh-20261012-1331, system-evidence.yml#architecture-pr16-review-and-strategy-inventory-refresh-20261012-1353, and system-evidence.yml#control-plane-pr109-pr110-read-only-review-20261012-1408. PR #104's resolved lowercase CHANGELOG.md conflict is recorded at system-evidence.yml#control-plane-pr104-conflict-recheck-20261012-1234. No live settings changed. Unknown means evidence was unavailable; it does not mean absent.
 
 | Area | Evidence and current state | Gap / risk | Owner and next step |
 | --- | --- | --- | --- |
@@ -192,19 +192,20 @@ adequate acceptance evidence yet.
    Draft/REVIEW_REQUIRED pending Issue #2 ADR-0023 mapping and independent
    semantic review. Its four-case replay is synthetic, reports no change, and
    establishes no outcome improvement.
-3. Review open Control Plane PRs #109 and #110; no human review decision is
-   recorded. At the 11:48 UTC snapshot, #110 is CLEAN at
-   `088a6b02391367f401b687e1873754e38c2a71fc`; #109 is CLEAN at
-   `1180b1559a1e694b12fa95df1f548accb4697344`. PR #109's offline synthetic evaluation tests invoke
-   `routeEvaluationReports` and assert non-actionable owner-verification holds.
-   Its separate Project-context cases remain fixtures; they do not compose the
-   #102 planning path with #104 routing or show live Project access. PR #110's
-   exact-head checks are recorded in the 11:48 UTC evidence event. Control
-   Plane #112 remains a draft with a held-receipt retry gap and an unverified
-   live migration prerequisite. PRs #102 and #104 are merged with Codex
-   COMMENTED reviews only; #104's resolved automated threads do not replace
-   human review. Keep #105/#106 runtime work and live Project behavior
-   separately gated; neither is live Project integration.
+3. A read-only agent code review of Control Plane PR #109 and #110 completed
+   at 14:08 UTC. Focused local tests passed 27/27 on #109 with its exact
+   Architecture schema pin and 20/20 on #110; all applicable named hosted
+   checks pass, while `classify_updater` is skipped by policy. No blocking
+   correctness defect was found within these offline slices, but neither PR
+   has a human review decision. #109 checks missing Project scope and
+   Issue-first recovery as separate operations; it does not compose a live
+   Project reader with recovery. #110 remains an offline selector and does
+   not approve a topology or authorize runtime access. See
+   system-evidence.yml#control-plane-pr109-pr110-read-only-review-20261012-1408.
+   Control Plane #112 remains a draft with an unverified live migration
+   prerequisite. PRs #102 and #104 are merged with Codex COMMENTED reviews
+   only; resolved automated threads do not replace human review. Keep #105/#106
+   runtime work and live Project behavior separately gated.
 4. Begin Distribution #2 only after its Architecture, Control Plane, and
    Primitive dependencies are reviewed. Keep Distribution #3 and product
    outcome measures gated on confirmed product existence and a steward.

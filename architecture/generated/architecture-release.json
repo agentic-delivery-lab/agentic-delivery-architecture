@@ -2,10 +2,10 @@
   "$schema": "../contracts/architecture-release.schema.json",
   "schemaVersion": 2,
   "architectureId": "urn:agentic-delivery:architecture:authority",
-  "version": "0.1.0-draft.62",
+  "version": "0.1.2-draft.1",
   "sourceRepository": "agentic-delivery-lab/agentic-delivery-architecture",
-  "sourceCommit": "73b3667f1ac5e9d4f42663cc3407819a65441e55",
-  "contentSha256": "38a4eddb764c3192ae992e7a88181a1ae8a70cb4413f462d2f3bb4fd4a795c9e",
+  "sourceCommit": "9ab0595c5bb9ca6c58b17fa12c343aaccde0afa5",
+  "contentSha256": "afac7167f6f9d9a9d21d6a9083dbc22b7c86e7979a02546731ef7de2572dcb18",
   "status": "draft",
   "principleIds": [
     "AP-001",
@@ -34,7 +34,8 @@
     "urn:agentic-delivery:adr:architecture:0020",
     "urn:agentic-delivery:adr:architecture:0021",
     "urn:agentic-delivery:adr:architecture:0022",
-    "urn:agentic-delivery:adr:architecture:0023"
+    "urn:agentic-delivery:adr:architecture:0023",
+    "urn:agentic-delivery:adr:architecture:0024"
   ],
   "decisionIds": [
     "ADR-0001",
@@ -59,7 +60,8 @@
     "ADR-0020",
     "ADR-0021",
     "ADR-0022",
-    "ADR-0023"
+    "ADR-0023",
+    "ADR-0024"
   ],
   "contextIds": [
     "agentic-delivery-governance",
@@ -69,18 +71,20 @@
   ],
   "conformancePolicy": {
     "path": "architecture/policies/conformance.yml",
-    "sha256": "2dc008a8f86dddf5fd7cf3117a6bb13b59d31223a62fc2f4828ceff9c57c802f"
+    "sha256": "44637b50b2ab92a00ffc69189c9a9db1fd46df55c0435016cce1c46f3d417ba5"
   },
   "toolingLock": {
     "path": "architecture/references/tooling-lock.json",
-    "sha256": "e8811d66793adc4fac82ac3b67dae6b75bc49f6967d4ee96e8e7ddfa8ed83766"
+    "sha256": "b312effcef02933dfa5186a6d0b53a13079fef23212f7531be7976fcedd23a98"
   },
   "contractVersions": {
-    "architectureRelease": "4.0.0",
+    "architectureRelease": "5.1.0",
     "conformance": "1.0.0",
-    "adrPrimitiveIndex": "3.0.0",
-    "decisionInventory": "1.0.0",
+    "adrPrimitiveIndex": "4.0.0",
+    "decisionInventory": "1.1.0",
     "architectureArtifacts": "1.0.0",
-    "evaluationReport": "2.0.0"
+    "evaluationReport": "2.0.0",
+    "requirementsReference": "1.0.0",
+    "evaluationOwnership": "1.0.0"
   }
 }

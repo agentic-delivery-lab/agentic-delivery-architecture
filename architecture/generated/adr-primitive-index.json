@@ -1,19 +1,20 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "source": "released-primitive-catalog",
   "architecture": "urn:agentic-delivery:architecture:authority",
   "decisionInventory": {
     "path": "architecture/references/decision-inventory.yml",
-    "sha256": "87f5c8bb2c03ca7208c7ed29f7eeb5ccb8735e17b3d52c7ad126f68dd798a592",
+    "sha256": "cd5df6c97365dd469c35fb47351d70e1a0bbd5bbc3adb99e09ec930660b825cb",
     "schemaVersion": 1
   },
   "primitiveRelease": {
-    "repository": "agentic-delivery-lab/agentic-delivery-primitives",
-    "releaseId": "urn:agentic-delivery:primitive-release:0.1.0-draft.4",
-    "version": "0.1.0-draft.4",
-    "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
-    "contentSha256": "36a7e7e95a89ee00288f08a30ac41e4166e11516165e93af47b342026ce894d0",
-    "status": "draft"
+    "repository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+    "repositoryId": 1380894656,
+    "releaseId": "urn:agentic-delivery:primitive-release:0.2.0",
+    "version": "0.2.0",
+    "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
+    "contentSha256": "f0756d16a2fdac674e61abd75f13a9a6a7fb28caaba79774483ad4969dfed28f",
+    "status": "released"
   },
   "domains": [
     "agentic-delivery-control-plane",
@@ -53,7 +54,10 @@
       "id": "ADR-0003",
       "file": "decisions/0003-use-context-scoped-ubiquitous-language.md",
       "domains": [
-        "agentic-delivery-governance"
+        "agentic-delivery-control-plane",
+        "agentic-delivery-governance",
+        "agentic-primitives",
+        "developer-distribution"
       ],
       "requiredEnforcement": [
         "deterministic",
@@ -78,7 +82,8 @@
       ],
       "primitives": [
         "commit-range-validator",
-        "delivery-workflow"
+        "delivery-workflow",
+        "workspace-lifecycle-guard"
       ]
     },
     {
@@ -125,8 +130,10 @@
       "primitives": [
         "delivery-workflow",
         "issue-branch-name-validator",
+        "issue-branch-starter",
         "pull-request-branch-validator",
-        "source-issue-validator"
+        "source-issue-validator",
+        "workspace-lifecycle-guard"
       ]
     },
     {
@@ -147,6 +154,7 @@
       "id": "ADR-0009",
       "file": "decisions/0009-run-codex-from-source-issues-with-a-budget-boundary.md",
       "domains": [
+        "agentic-delivery-control-plane",
         "agentic-delivery-governance"
       ],
       "requiredEnforcement": [
@@ -174,6 +182,7 @@
       "id": "ADR-0012",
       "file": "decisions/0012-use-github-as-the-lifecycle-control-plane.md",
       "domains": [
+        "agentic-delivery-control-plane",
         "agentic-delivery-governance"
       ],
       "requiredEnforcement": [
@@ -190,18 +199,23 @@
       "id": "ADR-0013",
       "file": "decisions/0013-derive-adr-traceability-from-agentic-primitives.md",
       "domains": [
-        "agentic-delivery-governance"
+        "agentic-delivery-control-plane",
+        "agentic-delivery-governance",
+        "agentic-primitives",
+        "developer-distribution"
       ],
       "requiredEnforcement": [
         "deterministic"
       ],
-      "primitives": []
+      "primitives": [
+        "primitive-catalog-validator"
+      ]
     },
     {
       "id": "ADR-0015",
       "file": "decisions/0015-isolate-resumable-runner-execution.md",
       "domains": [
-        "agentic-delivery-governance"
+        "agentic-delivery-control-plane"
       ],
       "requiredEnforcement": [
         "deterministic"
@@ -215,7 +229,9 @@
       "file": "decisions/0016-require-structured-pull-request-descriptions.md",
       "domains": [
         "agentic-delivery-control-plane",
-        "agentic-delivery-governance"
+        "agentic-delivery-governance",
+        "agentic-primitives",
+        "developer-distribution"
       ],
       "requiredEnforcement": [
         "deterministic",
@@ -229,7 +245,7 @@
       "id": "ADR-0017",
       "file": "decisions/0017-use-an-explicit-agent-invocation-boundary.md",
       "domains": [
-        "agentic-delivery-governance"
+        "agentic-delivery-control-plane"
       ],
       "requiredEnforcement": [
         "deterministic"
@@ -243,7 +259,9 @@
       "file": "decisions/0018-organization-wide-agentic-delivery-control-plane-distribution-and-versioning.md",
       "domains": [
         "agentic-delivery-control-plane",
-        "agentic-delivery-governance"
+        "agentic-delivery-governance",
+        "agentic-primitives",
+        "developer-distribution"
       ],
       "requiredEnforcement": [
         "deterministic",
@@ -252,7 +270,10 @@
       "supersedes": [
         "ADR-0014"
       ],
-      "primitives": []
+      "primitives": [
+        "codex-delivery",
+        "primitive-catalog-validator"
+      ]
     },
     {
       "id": "ADR-0019",
@@ -280,7 +301,10 @@
         "deterministic",
         "semantic"
       ],
-      "primitives": []
+      "primitives": [
+        "architecture-decision",
+        "codex-delivery"
+      ]
     },
     {
       "id": "ADR-0021",
@@ -296,7 +320,9 @@
         "instructional",
         "semantic"
       ],
-      "primitives": []
+      "primitives": [
+        "architecture-decision"
+      ]
     },
     {
       "id": "ADR-0022",
@@ -323,34 +349,53 @@
         "deterministic",
         "semantic"
       ],
-      "primitives": []
+      "primitives": [
+        "codex-delivery"
+      ]
+    },
+    {
+      "id": "ADR-0024",
+      "file": "decisions/0024-centralize-approved-requirements-in-requirements-authority.md",
+      "domains": [
+        "agentic-delivery-control-plane",
+        "agentic-delivery-governance",
+        "agentic-primitives",
+        "developer-distribution"
+      ],
+      "requiredEnforcement": [
+        "deterministic",
+        "semantic"
+      ],
+      "primitives": [
+        "codex-delivery"
+      ]
     }
   ],
   "externalAdrs": [],
   "uncoveredAdrs": [
     "ADR-0011",
-    "ADR-0013",
-    "ADR-0018",
     "ADR-0019",
-    "ADR-0020",
-    "ADR-0021",
-    "ADR-0022",
-    "ADR-0023"
+    "ADR-0022"
   ],
   "primitives": [
     {
       "id": "architecture-decision",
       "kind": "skill",
-      "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "version": "0.2.1",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "skills/architecture-decision/SKILL.md",
       "enforcement": "instructional",
       "adrs": [
-        "ADR-0001"
+        "ADR-0001",
+        "ADR-0020",
+        "ADR-0021"
       ],
       "localAdrs": [
-        "ADR-0001"
+        "ADR-0001",
+        "ADR-0020",
+        "ADR-0021"
       ],
       "externalAdrs": [],
       "domains": [
@@ -361,8 +406,9 @@
       "id": "changelog-structure-validator",
       "kind": "validator",
       "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/validate-changelog.mjs",
       "enforcement": "deterministic",
       "adrs": [
@@ -379,22 +425,31 @@
     {
       "id": "codex-delivery",
       "kind": "agent",
-      "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "version": "0.3.0",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "agents/codex/codex-delivery.md",
       "enforcement": "instructional",
       "adrs": [
         "ADR-0009",
         "ADR-0012",
         "ADR-0015",
-        "ADR-0017"
+        "ADR-0017",
+        "ADR-0018",
+        "ADR-0020",
+        "ADR-0023",
+        "ADR-0024"
       ],
       "localAdrs": [
         "ADR-0009",
         "ADR-0012",
         "ADR-0015",
-        "ADR-0017"
+        "ADR-0017",
+        "ADR-0018",
+        "ADR-0020",
+        "ADR-0023",
+        "ADR-0024"
       ],
       "externalAdrs": [],
       "domains": [
@@ -405,8 +460,9 @@
       "id": "commit-range-validator",
       "kind": "validator",
       "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/validate-commit-range.mjs",
       "enforcement": "deterministic",
       "adrs": [
@@ -425,9 +481,10 @@
     {
       "id": "delivery-workflow",
       "kind": "skill",
-      "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "version": "0.2.2",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "skills/delivery-workflow/SKILL.md",
       "enforcement": "instructional",
       "adrs": [
@@ -453,8 +510,9 @@
       "id": "gitmoji-validator",
       "kind": "validator",
       "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/validate-gitmoji.mjs",
       "enforcement": "deterministic",
       "adrs": [
@@ -472,9 +530,30 @@
       "id": "issue-branch-name-validator",
       "kind": "validator",
       "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/validate-branch-name.mjs",
+      "enforcement": "deterministic",
+      "adrs": [
+        "ADR-0007"
+      ],
+      "localAdrs": [
+        "ADR-0007"
+      ],
+      "externalAdrs": [],
+      "domains": [
+        "agentic-delivery-governance"
+      ]
+    },
+    {
+      "id": "issue-branch-starter",
+      "kind": "capability",
+      "version": "0.1.0",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
+      "sourcePath": "scripts/start-issue-branch.mjs",
       "enforcement": "deterministic",
       "adrs": [
         "ADR-0007"
@@ -490,9 +569,10 @@
     {
       "id": "plain-language-communication",
       "kind": "skill",
-      "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "version": "0.1.1",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "skills/plain-language-communication/SKILL.md",
       "enforcement": "instructional",
       "adrs": [
@@ -507,11 +587,34 @@
       ]
     },
     {
+      "id": "primitive-catalog-validator",
+      "kind": "validator",
+      "version": "0.1.2",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
+      "sourcePath": "validators/primitive-metadata/validate-catalog.mjs",
+      "enforcement": "deterministic",
+      "adrs": [
+        "ADR-0013",
+        "ADR-0018"
+      ],
+      "localAdrs": [
+        "ADR-0013",
+        "ADR-0018"
+      ],
+      "externalAdrs": [],
+      "domains": [
+        "agentic-primitives"
+      ]
+    },
+    {
       "id": "pull-request-body-validator",
       "kind": "validator",
       "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/validate-pull-request-body.mjs",
       "enforcement": "deterministic",
       "adrs": [
@@ -529,8 +632,9 @@
       "id": "pull-request-branch-validator",
       "kind": "validator",
       "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/validate-pull-request-branch.mjs",
       "enforcement": "deterministic",
       "adrs": [
@@ -548,8 +652,9 @@
       "id": "pull-request-title-validator",
       "kind": "validator",
       "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/validate-pull-request-title.mjs",
       "enforcement": "deterministic",
       "adrs": [
@@ -566,9 +671,10 @@
     {
       "id": "source-issue-validator",
       "kind": "validator",
-      "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "version": "0.2.0",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/validate-source-issue.mjs",
       "enforcement": "deterministic",
       "adrs": [
@@ -586,8 +692,9 @@
       "id": "toolchain-policy-validator",
       "kind": "validator",
       "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "validators/repository-delivery/lib/toolchain.mjs",
       "enforcement": "deterministic",
       "adrs": [
@@ -604,9 +711,10 @@
     {
       "id": "ubiquitous-language",
       "kind": "skill",
-      "version": "0.1.0",
-      "sourceRepository": "agentic-delivery-lab/agentic-delivery-primitives",
-      "sourceCommit": "01dc8df9eae5ee8394d05246dbf9ccdcddaa7c9e",
+      "version": "0.1.1",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
       "sourcePath": "skills/ubiquitous-language/SKILL.md",
       "enforcement": "instructional",
       "adrs": [
@@ -614,6 +722,28 @@
       ],
       "localAdrs": [
         "ADR-0003"
+      ],
+      "externalAdrs": [],
+      "domains": [
+        "agentic-delivery-governance"
+      ]
+    },
+    {
+      "id": "workspace-lifecycle-guard",
+      "kind": "validator",
+      "version": "0.1.0",
+      "sourceRepository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
+      "sourceRepositoryId": 1380894656,
+      "sourceCommit": "4ead1fea75312cf96ee0e6bf4eb70df0530ad059",
+      "sourcePath": "validators/workspace-lifecycle/workspace_guard.py",
+      "enforcement": "deterministic",
+      "adrs": [
+        "ADR-0004",
+        "ADR-0007"
+      ],
+      "localAdrs": [
+        "ADR-0004",
+        "ADR-0007"
       ],
       "externalAdrs": [],
       "domains": [

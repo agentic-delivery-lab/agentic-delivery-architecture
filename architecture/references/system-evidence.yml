@@ -4676,6 +4676,55 @@ observations:
       for PR #16; it is not a human approval or a review of live Project
       behavior. Historical inventory observations remain dated evidence. No
       Project, Issue, field, permission, release, or runtime state changed.
+  - id: control-plane-pr109-pr110-read-only-review-20261012-1408
+    observedAt: '2026-10-12T14:08:47Z'
+    source: >-
+      GitHub pull-request, review-thread, and check-run reads plus focused
+      local tests against the exact heads; no review submission or mutation.
+    sourceRepositories:
+      - agentic-delivery-lab/agentic-delivery
+      - agentic-delivery-lab/agentic-delivery-architecture
+    runs:
+      - https://github.com/agentic-delivery-lab/agentic-delivery/actions/runs/38126145175
+      - https://github.com/agentic-delivery-lab/agentic-delivery/actions/runs/38124099044
+    request: >-
+      Review current Control Plane PRs #109 and #110 read-only as Phase K
+      offline acceptance and Project-selection slices. Verify exact heads,
+      review threads, hosted checks, and focused tests; distinguish acceptance
+      gaps from live behavior. Do not submit a review or approval.
+    result: >-
+      PR #109 is OPEN, non-draft, and CLEAN at exact head
+      1180b1559a1e694b12fa95df1f548accb4697344 on Control Plane main
+      9a2e1f3549428bc042d5c59d09beb300ca2d1362. Its three Codex review threads
+      are resolved and outdated; reviewDecision is unset. All applicable exact-
+      head validation, quality, recovery-SQL, three-platform portability, body,
+      and Harness review checks pass; classify_updater is skipped by policy.
+      Focused local cross-stream and report-router tests passed 27/27 with no
+      skips using Architecture schema commit
+      7b1d21462f70c411e75ae67ce80dcf688c9973e8 and its matching schema digest.
+      The missing-Project-scope case separately verifies the normalizer error
+      and authorized Issue-first recovery; it does not compose a Project
+      reader, PR #107 selector, and recovery path or claim live access.
+      PR #110 is OPEN, non-draft, and CLEAN at exact head
+      088a6b02391367f401b687e1873754e38c2a71fc on the same main commit. Its
+      three Codex review threads are resolved; reviewDecision is unset. Its
+      applicable exact-head validation, quality, recovery-SQL, three-platform
+      portability, body, and Harness review checks pass; classify_updater is
+      skipped by policy. Focused local Project-selection tests passed 20/20
+      with no skips. The selector validates the pinned policy digest, unique
+      Project identities and priorities, exact source-Issue identity,
+      deterministic failure precedence, and ambiguous observations; it makes
+      no live Project read and does not authenticate topology approval or
+      authorize execution. The read-only code review found no blocking
+      correctness defect within either offline slice. No review or approval
+      was submitted.
+    limitation: >-
+      This was an agent read-only review, not independent human approval.
+      Synthetic fixtures and hosted CI do not prove live Project access,
+      topology, Issue linkage, deployed permission-failure recovery, or
+      operational feedback. Human review and Architecture #15's topology
+      decision remain open. No Project, Issue, permission, release, or runtime
+      state changed.
   - id: portfolio-owner-delegated-configuration-20261021
     observedAt: 2026-10-21T18:12:56.394758+00:00
     source: https://api.github.com/graphql

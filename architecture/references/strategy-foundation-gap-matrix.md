@@ -25,5 +25,8 @@
 - [Stock-Codex owner amendment](system-evidence.yml#owner-stock-codex-scope-withdrawal-20261021).
 - [Product retirement and completed contract scopes](system-evidence.yml#owner-w25-retirement-and-project-contract-disposition-20261021).
 - [Reproducible Project readback query](portfolio-configuration-readback.graphql).
+- The 2026-10-12 read-only review of Control Plane PRs #109/#110 is retained as
+  a dated observation [here](system-evidence.yml#control-plane-pr109-pr110-read-only-review-20261012-1408);
+  this matrix remains the later 2026-10-22 scoped disposition.
 
 Continue the full W01–W29 review against each source scope. Existing PRs must be resolved through their applicable review controls before new review work is opened. Keep current source proposals, compatibility, runtime admission, release adoption and measured outcomes separate.

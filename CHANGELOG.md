@@ -11,6 +11,12 @@ All notable changes to this repository are documented here.
   revisions. Preserve all 24 decision records and their historical origins.
 - Clarify the accepted canonical decision scope and release/adoption boundaries,
   with a dated source observation for the new resource-reader cohort.
+- Prepare Architecture 0.1.2-draft.1 with the historical October review evidence,
+  pinned to the exact prepared source commit and content digest.
+- Record the 2026-10-12 read-only review and exact-head test results for Control
+  Plane PRs #109/#110. The offline slices had no blocking correctness finding;
+  the review did not supply human approval or live Project evidence. See
+  architecture/references/system-evidence.yml#control-plane-pr109-pr110-read-only-review-20261012-1408.
 
 ### Security
 

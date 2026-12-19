@@ -59,7 +59,7 @@ is authorized by this decision. Adoption requires owner review of this PR.
 - Neutral, because protected holdout storage remains a separate decision if
   repository access cannot provide the necessary separation.
 
-## Confirmation
+### Confirmation
 
 Validate contract and ownership pins, reject unknown ownership and synthetic
 reports as actionable evidence, and require independent assessment for

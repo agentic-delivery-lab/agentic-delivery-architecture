@@ -4,7 +4,7 @@
   "architectureId": "urn:agentic-delivery:architecture:authority",
   "version": "0.1.2-draft.2",
   "sourceRepository": "agentic-delivery-lab/agentic-delivery-architecture",
-  "sourceCommit": "ac6da6ddf8d3c38ba0eec9862f85b8a25034e1d3",
+  "sourceCommit": "9cb3dcb6e2e0c62860d9f20c8560124d64965edc",
   "contentSha256": "1a879e452a868a188699d47ee51ffe5c807f5dc260fb9fc8cdfbddad08f9367c",
   "status": "draft",
   "principleIds": [

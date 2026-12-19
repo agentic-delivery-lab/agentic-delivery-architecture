@@ -4,7 +4,7 @@
   "architecture": "urn:agentic-delivery:architecture:authority",
   "decisionInventory": {
     "path": "architecture/references/decision-inventory.yml",
-    "sha256": "cd5df6c97365dd469c35fb47351d70e1a0bbd5bbc3adb99e09ec930660b825cb",
+    "sha256": "7e85db038985b5348be425c6284e70e11e81bb731abaf72f384f9c9e709c254d",
     "schemaVersion": 1
   },
   "primitiveRelease": {
@@ -369,13 +369,29 @@
       "primitives": [
         "codex-delivery"
       ]
+    },
+    {
+      "id": "ADR-0025",
+      "file": "decisions/0025-use-hybrid-evaluation-ownership.md",
+      "domains": [
+        "agentic-delivery-control-plane",
+        "agentic-delivery-governance",
+        "agentic-primitives",
+        "developer-distribution"
+      ],
+      "requiredEnforcement": [
+        "deterministic",
+        "semantic"
+      ],
+      "primitives": []
     }
   ],
   "externalAdrs": [],
   "uncoveredAdrs": [
     "ADR-0011",
     "ADR-0019",
-    "ADR-0022"
+    "ADR-0022",
+    "ADR-0025"
   ],
   "primitives": [
     {

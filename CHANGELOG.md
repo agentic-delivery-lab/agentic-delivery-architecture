@@ -6,6 +6,7 @@ All notable changes to this repository are documented here.
 
 ### Changed
 
+- Propose bounded recursive issue coordination and explicitly authorized cross-repository delegation in ADR-0012 and ADR-0018 (Architecture #41).
 - Propose targeted macOS validation for ongoing pull requests while retaining
   the Linux and Windows checks and an on-demand full matrix.
 

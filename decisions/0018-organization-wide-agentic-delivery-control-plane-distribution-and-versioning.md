@@ -361,6 +361,37 @@ are reviewed pull requests in the Control Plane, not side effects of an
 installation event, arbitrary repository workflow, Project field, or App
 repository-access change.
 
+### Cross-repository issue delegation
+
+[Architecture #41](https://github.com/agentic-delivery-lab/agentic-delivery-architecture/issues/41)
+tracks a narrow exception to origin-only lifecycle mutation. An eligible
+originating issue may delegate a bounded child work item to an explicitly
+admitted target repository. The reviewed participant policy must authorize
+the origin-to-target direction and operation. App installation access alone
+never grants enrollment or delegation. Reject unknown, shadow, disabled or
+incompatible participants and missing target access.
+
+Verify the signed origin event, native repository and issue IDs, approved
+controller and participant pins, and the native parent-child relationship
+before acting on a target. Mint a separate installation token scoped to the
+single target repository and minimum permissions for each authorized
+operation. Use the origin-scoped token for origin operations. Linking may
+require access to both endpoints, but must not grant a general multi-repository
+write token. If the required relationship cannot be verified or the necessary
+scoped operations are unavailable, hold for reconciliation.
+
+Route a child event back to its verified immediate parent using the parent's
+own authorization. Bind the operation receipt and retry identities to root,
+parent, child, target repository and operation. Reject replays that change
+those identities, enforce the root's depth and total-item limits, and read
+back the resulting native state. A partial failure must retain evidence and
+must not cause duplicate children or an unverified transition. Ordinary
+origin-local operations retain their existing restrictions.
+
+This amendment authorizes a contract for reviewed implementation. It does not
+enroll a participant, grant App access, publish a release or activate runtime
+execution. Those actions require separate owner authorization and evidence.
+
 ### Event and execution boundary
 
 The App webhook verifies the signature, installation, organization, supported
@@ -370,7 +401,8 @@ separate central HMAC dispatch secret. The controller verifies that signature
 and its bounded timestamp before fetching the current GitHub object again,
 resolving the participant's pinned controller and contract versions, asking
 the semantic router for a proposal, and applying only deterministically
-authorized mutations to the originating repository. The webhook secret and
+authorized mutations to the originating repository or a target admitted under
+the cross-repository issue delegation contract. The webhook secret and
 dispatch secret are separate credentials: the former authenticates GitHub
 ingress, while the latter authenticates the gateway-to-controller handoff.
 Neither is available to an origin repository or model process.
@@ -384,7 +416,8 @@ through orchestration and evidence.
 
 The central workflow's `GITHUB_TOKEN` is used only for the controller
 repository. Origin reads and writes use a just-in-time App installation token
-scoped to the originating repository. The App private key and installation
+scoped to the originating repository. Authorized delegated operations use a
+separate token scoped to the verified target. The App private key and installation
 tokens are never passed to Codex, a primitive, a model process or untrusted
 consumer-repository code.
 
@@ -452,9 +485,13 @@ Deterministic tests and an operator smoke run must prove:
 
 - events from two different repositories enter one controller and retain their
   repository IDs through routing, execution and evidence;
+- an authorized cross-repository child operation uses separately narrowed
+  credentials and verified native lineage; denied targets, changed identities,
+  duplicate events and partial failures cannot cause unintended writes;
 - a repository not present in the registry is rejected even when App access is
   present, and a registry entry without App access fails closed;
-- lifecycle transitions mutate the originating repository only;
+- lifecycle transitions mutate the originating repository only, except for
+  explicitly authorized and verified cross-repository issue delegation;
 - no generic controller path depends on the literal name
   `agentic-delivery`;
 - installation-token requests are narrowed to the origin repository and the

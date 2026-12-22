@@ -123,12 +123,40 @@ implementation.
 
 An atomic refined request selects a delivery-capable parent work type and
 continues from its parent issue into planning. A refined request with multiple
-actionable work items creates at most ten idempotent, one-level child issues.
-The parent is the lineage root and moves through coordination and acceptance;
-child issues use the existing delivery workflow when their kind is
-implementation-capable. Human users close source issues after review;
-rejected or abandoned work uses GitHub's `not planned` close reason, and Codex
-never closes source issues.
+actionable work items creates at most ten idempotent child issues per parent.
+Each child enters the same validated intake and may be refined into further
+children when the approved limits for the whole root operation permit it.
+The original issue remains the lineage root. Each parent coordinates its
+immediate children and requests acceptance only after their outcomes are
+confirmed. Human users close source issues after review; rejected or abandoned
+work uses GitHub's `not planned` close reason, and Codex never closes source
+issues.
+
+### Recursive issue coordination
+
+[Architecture #41](https://github.com/agentic-delivery-lab/agentic-delivery-architecture/issues/41)
+tracks the decision to support native GitHub parent-child links across
+explicitly admitted repositories. Keep the root, immediate parent and child
+identified by repository and native issue identity. A text reference or
+matching issue number is insufficient. Verify the native link and type after
+each write before routing the child. Preserve the source issue's conversation
+and scope when resuming an interrupted operation.
+
+The approved orchestration policy must bound depth, total work items and
+per-parent fan-out for the root operation. Reject cycles, conflicting parents,
+duplicate identities and exhausted limits. Each child may follow the route
+appropriate to its type, including research, requirements, architecture or
+implementation. Do not prescribe a fixed sequence or create work that has no
+accepted purpose.
+
+Record stable creation and link identities before writes. On retry, read back
+the native issue and relationship before creating or changing anything.
+Preserve partial results and hold ambiguous writes for reconciliation. A
+completed child must have a completed GitHub disposition and a verified Done
+stage. A reopened child returns its immediate parent to coordination and the
+change propagates through the verified lineage. A parent awaiting acceptance
+remains open until a human accepts and closes it. This decision does not
+authorize a live trial or change organization fields.
 
 ### Operator-controlled field verification
 
@@ -189,7 +217,10 @@ closed proposal schemas, unknown metadata and capability rejection, legal and
 illegal field transitions, policy selection, isolated model execution,
 iterative repository-writer continuation, structured outcomes, duplicate
 events, decomposition dependencies, idempotent legacy migration, and
-execution failures that preserve lifecycle stage. An end-to-end run with a
+execution failures that preserve lifecycle stage. Confirm recursive coordination with multiple
+repositories and levels, duplicate events, partial writes, denied targets,
+cycles, limits, reopened descendants, and human acceptance. A live trial
+requires separate authorization. An end-to-end run with a
 minimal issue is required after the organization fields, credentials, and
 operator bindings are installed.
 

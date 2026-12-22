@@ -6,6 +6,9 @@ All notable changes to this repository are documented here.
 
 ### Changed
 
+- Propose targeted macOS validation for ongoing pull requests while retaining
+  the Linux and Windows checks and an on-demand full matrix.
+
 - Generate the Primitive catalog and ADR index from accepted Primitive 0.2.0,
   including the shared issue-branch starter and its reviewed skill/validator
   revisions. Preserve all 24 decision records and their historical origins.

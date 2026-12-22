@@ -159,6 +159,24 @@ The implementation will:
 - Human reviewers confirm the affected `agentic-delivery-governance` terms and
   the Linux runner boundary remain semantically correct.
 
+### Targeted macOS validation amendment
+
+The original full-matrix confirmation above records the initial portability
+baseline. For ongoing internal pull requests, run the full repository suite on
+Linux and Windows. Run the same suite on macOS when a change can affect local
+macOS tooling, dependency installation, filesystem or process behavior, or when
+the impact is uncertain. Also provide an explicit on-demand full matrix for
+rechecking the baseline. Record the selected platforms and exact commit with
+the review evidence.
+
+A missing or cancelled macOS run is not a successful macOS test. Do not claim
+current macOS validation without a successful run on that commit. The
+Linux/Omarchy self-hosted runner boundary remains unchanged. This amendment
+changes the ongoing confirmation cadence, not the package-manager or
+dependency-age decisions.
+
+Tracked by [Architecture #38](https://github.com/agentic-delivery-lab/agentic-delivery-architecture/issues/38).
+
 ## Pros and Cons of the Options
 
 ### Keep npm and the current Bash/Ruby tooling

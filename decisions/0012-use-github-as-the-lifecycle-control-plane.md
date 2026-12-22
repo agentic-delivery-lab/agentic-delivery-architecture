@@ -153,12 +153,22 @@ accepted purpose.
 
 Record stable creation and link identities before writes. On retry, read back
 the native issue and relationship before creating or changing anything.
-Preserve partial results and hold ambiguous writes for reconciliation. A
-completed child must have a completed GitHub disposition and a verified Done
-stage. A reopened child returns its immediate parent to coordination and the
-change propagates through the verified lineage. A parent awaiting acceptance
-remains open until a human accepts and closes it. This decision does not
-authorize a live trial or change organization fields.
+Preserve partial results and hold ambiguous writes for reconciliation. Reserve
+root-wide work allowance atomically before creating a child, so concurrent
+siblings cannot consume the same remaining slot. A confirmed creation consumes
+the allowance for the root operation. An uncertain write retains its reservation
+until readback resolves it. Release an unused reservation only after confirming
+no child was created. Retries reuse the same reservation and identity.
+
+A completed child must have a completed GitHub disposition and a verified Done
+stage. A reopened child may return an open, previously awaiting-acceptance
+parent to coordination only after verifying current authorization and native
+lineage. Propagate that check through each open ancestor. Never reopen or
+mutate a human-closed parent automatically. Hold for owner reconciliation when
+a parent is closed, authorization is revoked, or the relationship cannot be
+verified. Rejected or not-planned children do not count as completed work.
+A parent awaiting acceptance remains open until a human accepts and closes it.
+This decision does not authorize a live trial or change organization fields.
 
 ### Operator-controlled field verification
 

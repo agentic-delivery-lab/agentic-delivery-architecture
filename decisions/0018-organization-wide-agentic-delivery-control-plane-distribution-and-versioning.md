@@ -328,9 +328,11 @@ credential storage, and origin mutation are separate controls:
 8. **Credentials:** the App private key and webhook/dispatch secrets remain in
    the central deployment or Control Plane secret boundary. They are never
    copied into a participant repository or exposed to Codex/model processes.
-9. **Mutation:** installation tokens are minted just in time, scoped to the
-   originating repository ID and the minimum required permission subset; the
-   central `GITHUB_TOKEN` is limited to the Control Plane repository.
+9. **Mutation:** installation tokens are minted just in time for the origin,
+   an explicitly authorized target, or the verified parent/child pair for a
+   native link under the delegation contract below. Each uses the minimum
+   required permission subset. The central `GITHUB_TOKEN` is limited to the
+   Control Plane repository.
 
 The current App contract expresses `contents:write`, `issues:write`,
 `pull_requests:write`, and metadata read, with `workflows` permission disabled.
@@ -367,9 +369,22 @@ repository-access change.
 tracks a narrow exception to origin-only lifecycle mutation. An eligible
 originating issue may delegate a bounded child work item to an explicitly
 admitted target repository. The reviewed participant policy must authorize
-the origin-to-target direction and operation. App installation access alone
+the origin-to-target direction and operation. For every descendant, the
+root's current authority must independently allow the target and operation,
+and the immediate parent must also authorize that edge. An A-to-B grant and
+a B-to-C grant do not grant A-to-C authority. Enforce the intersection of
+current grants at every write and return event. App installation access alone
 never grants enrollment or delegation. Reject unknown, shadow, disabled or
 incompatible participants and missing target access.
+
+Before sending content across a repository boundary, apply an explicit
+disclosure policy for the source and target audiences and permitted fields.
+Do not forward full conversations, credentials or private evidence by default.
+Only the approved, bounded title, goal and acceptance criteria projection may
+be transferred. Require owner approval of the exact sanitized projection when
+visibility or disclosure permission is uncertain; otherwise hold without
+creating the issue. Repository access and delegation permission do not
+establish permission to disclose content.
 
 Verify the signed origin event, native repository IDs, approved controller
 and participant pins, and the authorized origin-to-target operation before
@@ -380,17 +395,28 @@ ordinary target operations. Use the origin-scoped token for origin operations.
 If GitHub requires access to both endpoints to create the native link, use a
 short-lived token restricted to exactly the verified parent and child
 repositories and the minimum Issues permission, solely for that link operation.
-Do not pass it to the model or runner. If the required relationship cannot be
-verified or the necessary scoped operations are unavailable, hold for
+GitHub token permissions do not restrict an endpoint. The trusted controller
+must confine this token to the single link operation, discard it immediately
+and never expose it to the model or runner. If the required relationship cannot
+be verified or the necessary scoped operations are unavailable, hold for
 reconciliation.
 
 Route a child event back to its verified immediate parent using the parent's
-own authorization. Bind the operation receipt and retry identities to root,
-parent, child, target repository and operation. Reject replays that change
-those identities, enforce the root's depth and total-item limits, and read
-back the resulting native state. A partial failure must retain evidence and
-must not cause duplicate children or an unverified transition. Ordinary
+current authorization and the root's current grant. A human-closed parent is
+never reopened by this route. A revoked grant, changed link or shadow
+participant holds the operation for owner reconciliation. Bind the operation
+receipt and retry identities to root, parent, child, target repository and
+operation. Reject replays that change those identities, enforce the root's
+depth and total-item limits through the atomic reservations in ADR-0012, and
+read back the resulting native state. A partial failure must retain evidence
+and must not cause duplicate children or an unverified transition. Ordinary
 origin-local operations retain their existing restrictions.
+
+The versioned participant contract must declare support for recursive lineage,
+scoped delegation, root reservations and return events. Verify compatible
+versions at the root, parent and target before each operation and on return.
+A rollback or incompatible pin holds outstanding work for reconciliation;
+never silently fall back to origin-only or reset the root's allowance.
 
 This amendment authorizes a contract for reviewed implementation. It does not
 enroll a participant, grant App access, publish a release or activate runtime
@@ -492,14 +518,18 @@ Deterministic tests and an operator smoke run must prove:
 - an authorized cross-repository child operation uses separately narrowed
   credentials and verified native lineage; denied targets, changed identities,
   duplicate events and partial failures cannot cause unintended writes;
+- indirect grants cannot expand root authority, unauthorized content cannot
+  cross visibility boundaries, concurrent reservations cannot exceed limits,
+  and closed parents or incompatible rollback targets remain held;
 - a repository not present in the registry is rejected even when App access is
   present, and a registry entry without App access fails closed;
 - lifecycle transitions mutate the originating repository only, except for
   explicitly authorized and verified cross-repository issue delegation;
 - no generic controller path depends on the literal name
   `agentic-delivery`;
-- installation-token requests are narrowed to the origin repository and the
-  App permissions are sufficient but minimal;
+- installation-token requests use the origin only, an authorized target only,
+  or the verified parent/child pair for a single native link, with minimum
+  permissions and no token reuse for other operations;
 - a new repository can enroll with the documented two-part contract;
 - an older supported participant can remain pinned while another participant
   upgrades;

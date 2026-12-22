@@ -159,6 +159,9 @@ siblings cannot consume the same remaining slot. A confirmed creation consumes
 the allowance for the root operation. An uncertain write retains its reservation
 until readback resolves it. Release an unused reservation only after confirming
 no child was created. Retries reuse the same reservation and identity.
+Reserve the immediate parent's fan-out slot in the same atomic operation as
+the root allowance. Both limits include outstanding reservations and uncertain
+writes. A retry must reuse both reservations without consuming another slot.
 
 A completed child must have a completed GitHub disposition and a verified Done
 stage. A reopened child may return an open, previously awaiting-acceptance

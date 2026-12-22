@@ -389,7 +389,12 @@ establish permission to disclose content.
 Verify the signed origin event, native repository IDs, approved controller
 and participant pins, and the authorized origin-to-target operation before
 creating a child. Verify the resulting native issue identity and parent-child
-relationship before routing or updating the child. Mint a separate installation
+relationship before routing or updating the child. Persist the delegation
+reservation and its correlation identity before creation. Include a verifiable
+correlation marker in the creation request so the target can recognize an early
+issue-created event. Target intake must hold a pending or unverifiable delegated
+creation outside ordinary intake until reconciliation verifies its reservation,
+native identity and lineage. A marker alone never grants authority. Mint a separate installation
 token scoped to the single target repository and minimum permissions for
 ordinary target operations. Use the origin-scoped token for origin operations.
 If GitHub requires access to both endpoints to create the native link, use a

@@ -50,6 +50,10 @@ records:
         - from: ../domain/ubiquitous-language.yml
           to: ../architecture/domain/ubiquitous-language.yml
           reason: Link relocated to the canonical Architecture domain register.
+    amendments:
+      - heading: Targeted macOS validation amendment
+        sourceIssue: https://github.com/agentic-delivery-lab/agentic-delivery-architecture/issues/38
+        sha256: 036fb496536292fce82678ca0a6e05415dd9ec3f4ef486130fcd1ce88a9efd43
   - id: ADR-0009
     path: decisions/0009-run-codex-from-source-issues-with-a-budget-boundary.md
     domains: [agentic-delivery-governance, agentic-delivery-control-plane]

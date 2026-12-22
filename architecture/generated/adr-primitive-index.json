@@ -4,7 +4,7 @@
   "architecture": "urn:agentic-delivery:architecture:authority",
   "decisionInventory": {
     "path": "architecture/references/decision-inventory.yml",
-    "sha256": "7e85db038985b5348be425c6284e70e11e81bb731abaf72f384f9c9e709c254d",
+    "sha256": "c0009a391b75f4996daea70ffc874dc6fa6a6dd0e2bfff10afb29f543e6426b0",
     "schemaVersion": 1
   },
   "primitiveRelease": {

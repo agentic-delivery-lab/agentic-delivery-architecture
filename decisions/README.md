@@ -28,6 +28,15 @@ decision work began.
 
 If no source issue is supplied, search existing issues read-only and present a likely candidate for confirmation. If no suitable issue exists, show an issue-form preview and require explicit confirmation before creating one. Stop on search, authentication or access failures. Never replace an inaccessible issue or publish a partial issue.
 
+## Current recursive delivery proposal
+
+[Architecture #41](https://github.com/agentic-delivery-lab/agentic-delivery-architecture/issues/41)
+tracks amendments to ADR-0012 and ADR-0018 for the originating
+[Control Plane #60](https://github.com/agentic-delivery-lab/agentic-delivery/issues/60).
+The proposal remains provisional on its issue-linked branch. An approved
+Architecture Release and separate consumer changes are required before
+runtime adoption.
+
 ## Runbook
 
 1. Identify the source issue and its ADR tracking issue. Create a linked sub-issue when separate tracking is useful.

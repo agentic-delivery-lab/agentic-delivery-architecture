@@ -143,7 +143,9 @@ each write before routing the child. Preserve the source issue's conversation
 and scope when resuming an interrupted operation.
 
 The approved orchestration policy must bound depth, total work items and
-per-parent fan-out for the root operation. Reject cycles, conflicting parents,
+per-parent fan-out for the root operation. Its limits must fit GitHub's
+supported hierarchy, currently eight nested levels and 100 children per
+parent. Reject cycles, conflicting parents,
 duplicate identities and exhausted limits. Each child may follow the route
 appropriate to its type, including research, requirements, architecture or
 implementation. Do not prescribe a fixed sequence or create work that has no

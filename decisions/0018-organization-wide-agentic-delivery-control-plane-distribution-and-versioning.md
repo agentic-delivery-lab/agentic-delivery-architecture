@@ -371,14 +371,18 @@ the origin-to-target direction and operation. App installation access alone
 never grants enrollment or delegation. Reject unknown, shadow, disabled or
 incompatible participants and missing target access.
 
-Verify the signed origin event, native repository and issue IDs, approved
-controller and participant pins, and the native parent-child relationship
-before acting on a target. Mint a separate installation token scoped to the
-single target repository and minimum permissions for each authorized
-operation. Use the origin-scoped token for origin operations. Linking may
-require access to both endpoints, but must not grant a general multi-repository
-write token. If the required relationship cannot be verified or the necessary
-scoped operations are unavailable, hold for reconciliation.
+Verify the signed origin event, native repository IDs, approved controller
+and participant pins, and the authorized origin-to-target operation before
+creating a child. Verify the resulting native issue identity and parent-child
+relationship before routing or updating the child. Mint a separate installation
+token scoped to the single target repository and minimum permissions for
+ordinary target operations. Use the origin-scoped token for origin operations.
+If GitHub requires access to both endpoints to create the native link, use a
+short-lived token restricted to exactly the verified parent and child
+repositories and the minimum Issues permission, solely for that link operation.
+Do not pass it to the model or runner. If the required relationship cannot be
+verified or the necessary scoped operations are unavailable, hold for
+reconciliation.
 
 Route a child event back to its verified immediate parent using the parent's
 own authorization. Bind the operation receipt and retry identities to root,

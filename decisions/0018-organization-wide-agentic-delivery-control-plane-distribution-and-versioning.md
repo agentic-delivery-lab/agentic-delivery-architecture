@@ -394,7 +394,10 @@ reservation and its correlation identity before creation. Include a verifiable
 correlation marker in the creation request so the target can recognize an early
 issue-created event. Target intake must hold a pending or unverifiable delegated
 creation outside ordinary intake until reconciliation verifies its reservation,
-native identity and lineage. A marker alone never grants authority. Mint a separate installation
+native identity and lineage. Across all intake events, independently verify
+creation provenance from GitHub and durable controller records. Controller-created
+issues with missing markers or unresolved creation records must be held outside
+ordinary intake until reconciled. A marker alone never grants authority. Mint a separate installation
 token scoped to the single target repository and minimum permissions for
 ordinary target operations. Use the origin-scoped token for origin operations.
 If GitHub requires access to both endpoints to create the native link, use a

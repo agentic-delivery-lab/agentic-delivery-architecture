@@ -162,6 +162,11 @@ no child was created. Retries reuse the same reservation and identity.
 Reserve the immediate parent's fan-out slot in the same atomic operation as
 the root allowance. Both limits include outstanding reservations and uncertain
 writes. A retry must reuse both reservations without consuming another slot.
+Atomically claim the creation attempt for the correlation identity before
+submitting it. Only the claim holder may submit. If an attempt is interrupted
+or its outcome is uncertain, reconcile native state before any new attempt.
+An inconclusive read cannot prove that a previous request will not complete.
+Hold for owner reconciliation when the outcome cannot be established.
 
 A completed child must have a completed GitHub disposition and a verified Done
 stage. A reopened child may return an open, previously awaiting-acceptance

@@ -2,11 +2,11 @@
   "$schema": "../contracts/architecture-release.schema.json",
   "schemaVersion": 2,
   "architectureId": "urn:agentic-delivery:architecture:authority",
-  "version": "0.1.2-draft.3",
+  "version": "0.1.2",
   "sourceRepository": "agentic-delivery-lab/agentic-delivery-architecture",
   "sourceCommit": "3bf9d5146e401d952d7dd08a9eded1bef6aa03fb",
   "contentSha256": "a3410eefee2cf39869f18041aac0d48a81358f0b70b8d292b72405f441b24141",
-  "status": "draft",
+  "status": "released",
   "principleIds": [
     "AP-001",
     "AP-002",
